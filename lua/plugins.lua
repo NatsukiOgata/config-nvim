@@ -138,19 +138,23 @@ return {
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "fern",
         callback = function()
-          -- 共通のパス取得ロジック（現在の Fern バッファが指しているディレクトリ）
+          -- カーソル位置が指すディレクトリ、またはファイルの親ディレクトリを返す
           local function get_fern_dir()
-            local success, current_path = pcall(function()
-              return vim.b.fern.this.url
+            local success, path = pcall(function()
+              if vim.fn.eval("get(b:fern, 'scheme', '')") == "file" then
+                return vim.fn.eval("fern#helper#new().sync.get_cursor_node()._path")
+              end
             end)
-            local target_dir = nil
-            if success and current_path then
-              target_dir = vim.fn.substitute(current_path, "^file:///", "", "")
+            if success and path and path ~= "" then
+              local stat = vim.uv.fs_stat(path)
+              if stat then
+                if stat.type == "directory" then
+                  return path
+                end
+                return vim.fn.fnamemodify(path, ":h")
+              end
             end
-            if not target_dir or target_dir == "" or vim.fn.isdirectory(target_dir) == 0 then
-              target_dir = vim.fn.getcwd()
-            end
-            return target_dir
+            return vim.fn.getcwd()
           end
 
           -- 1. Fern から Oil へ遷移 (,to)
