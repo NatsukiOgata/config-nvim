@@ -1,7 +1,4 @@
-;;; extends
+; extends
 
-(unary_expression
-  "!" @attribute.negation)
-
-(unary_expression
-  operator: "!" @attribute.negation)
+((unary_expression operator: "!" @operator.negation)
+ (#set! priority 200))

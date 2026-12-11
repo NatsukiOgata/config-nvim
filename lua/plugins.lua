@@ -88,11 +88,6 @@ return {
       vim.g.sonokai_disable_italic_comment = 1
       vim.g.sonokai_enable_italic = 0
       vim.cmd.colorscheme('sonokai')
-
-      vim.api.nvim_set_hl(0, "@attribute.negation", {
-        fg = "#000000",
-        bg = "#ffff00",
-      })
     end,
   },
   {
@@ -408,22 +403,28 @@ return {
   { 'tpope/vim-fugitive', event = 'BufReadPost' },
   { 'buggo/gitv', cmd = { 'Gitv' } },
 
-  -- {
-  --   "nvim-treesitter/nvim-treesitter",
-  --   tag = "v0.9.2", -- 従来の configs / :TS* コマンドがそのまま使えるバージョンに固定
-  --   build = ":TSUpdate",
-  --   config = function()
-  --     require("nvim-treesitter.configs").setup({
-  --       ensure_installed = {
-  --         "c", "cpp", "c_sharp", "javascript", "typescript", "java", "go", "rust", "python", "lua"
-  --       },
-  --       auto_install = true,
-  --       highlight = {
-  --         enable = true,
-  --       },
-  --     })
-  --   end,
-  -- },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter").setup()
+      vim.treesitter.language.register("c_sharp", "cs")
+      vim.treesitter.language.register("javascript", "javascriptreact")
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("UserTreesitterHighlight", { clear = true }),
+        pattern = { "c", "cpp", "cs", "go", "java", "javascript", "javascriptreact", "rust", "typescript" },
+        callback = function(event)
+          local lang = vim.treesitter.language.get_lang(event.match)
+          if vim.bo[event.buf].buftype == "" and vim.treesitter.language.add(lang) then
+            vim.treesitter.start(event.buf, lang)
+          end
+        end,
+      })
+    end,
+  },
 
   -- Utility
   'kana/vim-operator-user',
