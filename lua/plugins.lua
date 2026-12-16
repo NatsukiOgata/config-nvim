@@ -91,11 +91,9 @@ return {
     end,
   },
   {
-    'jiangmiao/auto-pairs',
-    init = function()
-      -- 同じ行のペアのみジャンプしたい
-      vim.g.AutoPairsMultilineClose = 0
-    end,
+    "nvim-mini/mini.pairs",
+    event = "InsertEnter",
+    opts = {},
   },
   'yuttie/comfortable-motion.vim',
 
