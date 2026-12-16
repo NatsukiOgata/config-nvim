@@ -455,6 +455,10 @@ return {
     },
     cmd = { "ZFDirDiff" },
   },
+  {
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",
+  },
   { 'vim-scripts/copypath.vim', cmd = { 'CopyFileName', 'CopyPath' } },
   { 'vim-scripts/BlockDiff', cmd = { 'BlockDiff1', 'BlockDiff2' } },
 
