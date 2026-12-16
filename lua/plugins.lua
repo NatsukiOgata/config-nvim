@@ -233,7 +233,7 @@ return {
               local target_is_dir = vim.fn.isdirectory(target_path) == 1
 
               if source_is_dir and target_is_dir then
-                local cmd = string.format("ZFDirDiff %s %s",
+                local cmd = string.format("CodeDiff %s %s",
                   vim.fn.fnameescape(diff_source_path),
                   vim.fn.fnameescape(target_path)
                 )
