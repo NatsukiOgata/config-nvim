@@ -111,7 +111,6 @@ return {
       'lambdalisue/nerdfont.vim',
       'lambdalisue/fern-renderer-nerdfont.vim',
       'lambdalisue/fern-bookmark.vim',
-      'antoinemadec/FixCursorHold.nvim',
       'natukin1978/vim-fern-comparator-ftime',
     },
     keys = {
@@ -292,8 +291,6 @@ return {
       { ",fg", "<cmd>FzfLua git_files<CR>", silent = true },
       -- リアルタイム検索
       { ",rg", "<cmd>FzfLua live_grep<CR>", silent = true },
-      -- スニペット (nvim-cmp / LuaSnip 等と連携)
-      { ",sn", "<cmd>FzfLua snippets<CR>", silent = true },
       -- バッファ一覧
       { ",bl", "<cmd>FzfLua buffers<CR>", silent = true },
       -- 最近使用したファイル一覧 (fzf-mru の代替)
