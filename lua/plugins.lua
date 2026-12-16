@@ -363,18 +363,36 @@ return {
     end,
   },
 
-  -- EasyMotion / EasyAlign
+  -- ジャンプ / 整列
   {
-    'easymotion/vim-easymotion',
-    keys = {
-      { 's', '<Plug>(easymotion-s2)', mode = 'n' },
+    "folke/flash.nvim",
+    opts = {
+      modes = { char = { enabled = false } },
     },
-    config = function()
-      -- デフォルトのキーマッピングを無効に
-      vim.g.EasyMotion_do_mapping = 0
-      -- 検索時、大文字小文字を区別しない
-      vim.g.EasyMotion_smartcase = 1
-    end,
+    keys = {
+      {
+        "s",
+        function()
+          -- Flash の長さ制限はバイト単位なので、日本語も2文字分読み取ってから検索する
+          local characters = {}
+          for index = 1, 2 do
+            local character = vim.fn.getcharstr()
+            if vim.fn.strchars(character) ~= 1 or character:match("^%c") then
+              return
+            end
+            characters[index] = character
+          end
+
+          local pattern = table.concat(characters)
+          require("flash").jump({
+            pattern = pattern,
+            search = { max_length = #pattern, multi_window = false },
+          })
+        end,
+        mode = "n",
+        desc = "Flash 2-character jump",
+      },
+    },
   },
   {
     "echasnovski/mini.align",
