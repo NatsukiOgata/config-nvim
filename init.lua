@@ -1,3 +1,9 @@
+-- Disable unused providers
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 -- lazy.nvim の自動ブートストラップ
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
@@ -16,9 +22,11 @@ vim.opt.rtp:prepend(lazypath)
 pcall(require, "local")
 
 -- プラグインの読み込み (lua/plugins.lua を読み込む)
-require("lazy").setup("plugins")
-
-vim.g.python3_host_prog = vim.env.HOME .. '\\.vim\\nvim\\Scripts\\python.exe'
+require("lazy").setup("plugins", {
+  rocks = {
+    enabled = false,
+  },
+})
 
 vim.o.fileencodings = 'utf-8,cp932,utf-16le,euc-jp'
 
