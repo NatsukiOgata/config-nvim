@@ -95,7 +95,10 @@ return {
     event = "InsertEnter",
     opts = {},
   },
-  'yuttie/comfortable-motion.vim',
+  {
+    'yuttie/comfortable-motion.vim',
+    cond = not vim.g.neovide,
+  },
 
   --------------------------------------------------
   -- 遅延読み込みプラグイン (旧 dein_lazy.toml)
