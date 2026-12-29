@@ -99,6 +99,10 @@ return {
     'yuttie/comfortable-motion.vim',
     cond = not vim.g.neovide,
   },
+  {
+    "sevenc-nanashi/neov-ime.nvim",
+    cond = vim.g.neovide,
+  },
 
   --------------------------------------------------
   -- 遅延読み込みプラグイン (旧 dein_lazy.toml)
